@@ -1,12 +1,12 @@
 module github.com/drxinfra/rxkb
 
-go 1.27.3
+go 1.27.5
 
 require (
 	github.com/dlclark/regexp2/v2 v2.11.0
 	github.com/dop251/goja v0.0.0-20261105002551-2413f2132ac8
-	github.com/google/jsonschema-go v0.4.3
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/google/jsonschema-go v0.4.4
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	golang.org/x/time v0.16.0
 )
 

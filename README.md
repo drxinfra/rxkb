@@ -64,6 +64,18 @@ curl -s https://drxinfra.ru/mcp -H 'Content-Type: application/json' -H 'Accept: 
 - «Какие версии Elasticsearch поддерживает RX 25.2?»
 - «Пройдём самооценку безопасности нашего контура по вопросам drxinfra»
 
+## Работает вместе с
+
+rxkb полезен и сам по себе. Остальные инструменты drxinfra ставятся по одному, когда понадобятся:
+
+| Инструмент | Роль | Что делает |
+|---|---|---|
+| [rxdoctor](https://drxinfra.ru/rxdoctor.html) | Находит | бесплатная проверка RX за полминуты: база, брокер, поиск, серверы, контейнеры. Отчёт со скрытыми именами можно отдать ИИ, агент запускает проверку сам через `rxdoctor mcp` |
+| [rxops](https://drxinfra.ru/rxops.html) | Чинит вместе с вами | скилы администратора: разбор аварии, PostgreSQL, RabbitMQ, поиск, бэкапы, обновление |
+| [agent-guard](https://drxinfra.ru/agent-guard.html) | Страхует | спрашивает перед командой, которая меняет систему, и прячет секреты от модели |
+| [drxmon](https://drxinfra.ru/drxmon.html) | Следит | готовый мониторинг RX с тревогами и разбором |
+| [rxmcp](https://drxinfra.ru/rxmcp.html) | Для сотрудников | задания, документы, доски и проекты RX из чата с ИИ |
+
 ## Что сервер видит и что хранит
 
 - Сервер получает только аргументы вызова: строку лога, запрос поиска, параметры расчёта. Перед отправкой строки лога уберите из неё пароли, токены, имена серверов и персональные данные: для разбора нужна только сама ошибка.
@@ -93,6 +105,10 @@ node hack/parity/site-check.mjs --mcp http://127.0.0.1:8790/mcp --site https://d
 ```
 
 Проверки перед коммитом и в CI: `gofmt`, `go vet`, `go test`, `hack/leakcheck.sh`, `hack/vulncheck.sh` (trivy по бинарнику и образу). Выкладка на сервер: [docs/deploy.md](docs/deploy.md). Изменения: [CHANGELOG.md](CHANGELOG.md).
+
+## Обратная связь и участие
+
+[Ошибка или идея](https://github.com/drxinfra/rxkb/issues/new/choose), [как прислать изменение](.github/CONTRIBUTING.md), [уязвимость](.github/SECURITY.md). Без GitHub: [Telegram](https://t.me/drxinfra_bot) или support@drxinfra.ru.
 
 ## Лицензия
 

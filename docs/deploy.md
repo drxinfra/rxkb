@@ -8,7 +8,7 @@ nginx :443  location = /mcp  ──▶  rxkb 127.0.0.1:8790  ◀── /var/lib/
 
 ## Первая установка
 
-1. Бинарник: собрать (`hack/build.sh v0.1.0`) или взять архив со страницы Releases, сверить сумму с `SHA256SUMS` и происхождение (`gh attestation verify <архив> --repo drxinfra/rxkb`), положить в `/usr/local/bin/rxkb` (root, 0755).
+1. Бинарник: собрать (`hack/build.sh v0.1.1`) или взять архив со страницы Releases, сверить сумму с `SHA256SUMS` и происхождение (`gh attestation verify <архив> --repo drxinfra/rxkb`), положить в `/usr/local/bin/rxkb` (root, 0755).
 2. Каталог базы: `/var/lib/rxkb`, владелец — пользователь, от которого выкладывается сайт, права 0755. Сервис читает оттуда только `kb.json`.
 3. Первая база: `python3 hack/build-kb.py --site <репозиторий сайта> --out kb.json` и скопировать в `/var/lib/rxkb/kb.json` (0644). Проверка: `rxkb -kb /var/lib/rxkb/kb.json -check`.
 4. Unit: [deploy/rxkb.service](../deploy/rxkb.service) в `/etc/systemd/system/`, `systemctl daemon-reload`, `systemctl enable --now rxkb`. Проверка: `curl -s 127.0.0.1:8790/healthz`, `systemd-analyze security rxkb`.

@@ -1,7 +1,7 @@
 # Статический бинарник и образ из scratch: внутри только rxkb и лицензия. Исходящих соединений
 # у сервера нет, поэтому нет и корневых сертификатов. База знаний в образ не входит:
 # смонтируйте каталог с kb.json в /data только для чтения.
-FROM golang:1.27.3-alpine AS build
+FROM golang:1.27.5-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
